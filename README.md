@@ -10,11 +10,12 @@ The UI and API are separate applications. This repository contains the React UI 
 | --- | --- |
 | Public UI repository | [kevingerard2819/Stack-Line](https://github.com/kevingerard2819/Stack-Line) |
 | Public API repository | [kevingerard2819/Stack-Line-API](https://github.com/kevingerard2819/Stack-Line-API) |
-| Hosted UI / API / login | Pending deployment; no public URL claimed |
+| Hosted UI / login | [Open Stackline](https://stackline-kevingerard2819.onrender.com/) |
+| Hosted API | [API readiness](https://stackline-kevingerard2819-api.onrender.com/health/) |
 | Local UI / login | `http://127.0.0.1:5173/` |
 | Local API | `http://127.0.0.1:8000/` |
 
-Source is published in both repositories. Exact submitted commit SHAs and hosted URLs must be finalised before submission. Do not submit this project as if hosted delivery were complete.
+Source is published in both public repositories. The UI, Django API and PostgreSQL database are deployed on Render. Hosted browser checks passed for all three roles, loading/unloading, cross-session updates, dashboard, shuttle and stock persistence across a service restart. Submit the final full commit SHA from each repository together with the URLs above.
 
 ## Runtimes
 
@@ -106,7 +107,7 @@ The suite covers:
 
 Initial execution failed because browser/network prerequisites were missing; that complete report is retained as `verification/initial-environment-failure.json`. The next execution had six passes and two failures: a cold-start login exceeded the initial assertion wait, and an exact accessible-name selector did not match a wrapped select label. The login allowance was increased to 15 seconds and the selector made specific to the role combobox. Tests then passed without retries. No application behavior was mocked to obtain those passes.
 
-Fixtures use unique identifiers and unload their stock in cleanup. Inactive test users and archived pallet/movement records remain for traceability. Repeated runs do not require a destructive reset, but the suite expects at least two free locations and valid demo accounts. Use a dedicated evaluation database; a completely full existing warehouse cannot satisfy its fixture setup. Coverage does not include exhaustive concurrency stress, automated accessibility audits, or a public PostgreSQL deployment.
+Fixtures use unique identifiers and unload their stock in cleanup. Inactive test users and archived pallet/movement records remain for traceability. Repeated runs do not require a destructive reset, but the suite expects at least two free locations and valid demo accounts. Use a dedicated evaluation database; a completely full existing warehouse cannot satisfy its fixture setup. Coverage does not include exhaustive concurrency stress or automated accessibility audits. The automated suite runs locally on SQLite; separate hosted browser checks exercised PostgreSQL, including stock persistence across a service restart.
 
 ## Source organisation
 
@@ -133,6 +134,19 @@ tests/warehouse.spec.ts     Chromium integration suite
 
 ## Limits and attribution
 
-Read [DESIGN.md](DESIGN.md) for assumptions and safeguards. Historical samples are illustrative and visibly labelled; no automated midnight snapshot scheduler is installed. HTTPS deployment, hosted credentials and the final submission form remain outstanding. This is an assessment implementation, not a production automation controller.
+Read [DESIGN.md](DESIGN.md) for assumptions and safeguards. Historical samples are illustrative and visibly labelled; no automated midnight snapshot scheduler is installed. The UI/API are live over HTTPS with persistent PostgreSQL. The candidate must still review the submission and complete the invitation Google Form, supplying hosted passwords privately. This is an assessment implementation, not a production automation controller.
 
 React, Django, DRF, Vite, TypeScript, Playwright and Lucide are third-party libraries. Icons come from Lucide; typography uses Google Fonts DM Sans/Manrope with system fallbacks. AI involvement and verification are described in [AI_USAGE.md](AI_USAGE.md).
+
+
+## Hosted demo and delivery limits
+
+The frontend is a Render Static Site; the API is a Free Python/Gunicorn service with a Free PostgreSQL 18 database in Singapore. No hosting payment or payment card was added for this deployment. The static frontend's build uses `API_BASE_URL` pointing to the API above; the API permits the exact frontend origin through CORS. Automatic service deploys are disabled; deploy later code changes deliberately.
+
+The hosted users are `demo_admin`, `demo_auditor`, and `demo_technician`. Their three different disposable passwords were generated privately in Render. Retrieve the corresponding `EVAL_*_PASSWORD` values from the API service's private Environment settings; they are deliberately absent from source, README and test logs.
+
+The API sleeps on inactivity and may need 50 seconds or more to wake. The client normally times out a request after 12 seconds; on a cold start, allow the service to wake and retry login. Free PostgreSQL expires 30 days after creation, and free usage limits/provider outages can affect availability. Keep the demo available through the assessment's required 14-day review period where permitted; do not purchase an upgrade. See [Render's free-tier limits](https://render.com/docs/free).
+
+In this development environment, direct non-browser HTTP readiness requests encountered the hosting edge's JavaScript/cookie challenge. Normal browser access, hosted UI-to-API requests and the API's browser readiness page worked. The evaluator's required automated suite targets locally started UI/API services; the committed local JSON results are separate from the hosted browser checks. Disclose the edge restriction in the submission's limitations field.
+
+Hosted verification is recorded in [verification/hosted-checks.json](verification/hosted-checks.json). The test pallet was unloaded after the restart check, restoring 14 occupied and 10 free storage locations. Its two movement records remain in history.

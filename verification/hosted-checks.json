@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-01",
+  "method": "Browser-driven hosted verification; separate from the locally executed Playwright suite",
+  "ui_url": "https://stackline-kevingerard2819.onrender.com/",
+  "api_url": "https://stackline-kevingerard2819-api.onrender.com",
+  "login_url": "https://stackline-kevingerard2819.onrender.com/",
+  "database": "Render PostgreSQL 18, Free, Singapore",
+  "checks": {
+    "administrator_login_and_team_inspection": "passed; three demo accounts visible",
+    "administrator_occupancy_dashboard": "passed",
+    "auditor_login_and_read_only_controls": "passed; load and team controls absent; insights present",
+    "technician_login_and_controls": "passed; load present; insights and team absent",
+    "hosted_load": "passed; synthetic 7-unit pallet into A4",
+    "cross_session_occupied_update": "passed; auditor saw the technician load",
+    "restart_persistence": "passed; freshly reloaded auditor and technician views retained the loaded A4 pallet after API restart",
+    "hosted_unload": "passed; test pallet returned through A1 and left stock",
+    "cross_session_free_update": "passed; auditor saw A4 free after unload",
+    "database_backed_shuttle": "passed; SH-001 visible",
+    "updated_sidebar_and_sign_out": "passed; deployed sidebar overflow auto and sign-out worked",
+    "public_api_readiness_in_browser": "passed; /health/ displayed status ok and service stackline-api"
+  },
+  "final_stock": {
+    "occupied": 14,
+    "free": 10,
+    "capacity": 24
+  },
+  "limitations": [
+    "Free API sleeps and may need 50+ seconds to wake; retry after a client timeout.",
+    "Free database expires 30 days after creation.",
+    "Non-browser HTTP readiness requests from this environment were challenged by the hosting edge; browser checks passed.",
+    "The full automated suite was executed locally on SQLite; hosted verification was browser-driven."
+  ],
+  "secrets": "Hosted demo passwords remain private in Render Environment settings."
+}

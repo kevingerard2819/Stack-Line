@@ -12,7 +12,7 @@ The code was generated for this assessment, not copied from an existing assessme
 - Started both real local applications and ran candidate-authored Chromium Playwright tests against them. Final counts and recorded JSON results are listed in README and `verification/`.
 - Tested real role restrictions through direct API calls as well as UI behavior. Tests read disposable credentials from environment variables.
 - Checked cross-session refresh, inventory safeguards, account reset/deactivation and a mobile viewport.
-- Prepared a free-tier Render API/PostgreSQL blueprint and validated it against Render's official JSON Schema. This does not establish that resources were created or that hosted PostgreSQL was exercised.
+- Prepared a free-tier Render API/PostgreSQL blueprint and validated it against Render's official JSON Schema. Subsequently created the Free API/PostgreSQL resources and static UI through the authenticated Render Dashboard, then exercised the hosted app in a browser.
 
 ## Corrections and environment issues
 
@@ -22,6 +22,9 @@ The first test attempt failed before exercising the application because Chromium
 
 ## Ownership and remaining uncertainty
 
-The candidate must review and understand all generated code before submitting it, and adapt this file to describe any further work. No claim is made that a human has independently reviewed every line or rehearsed the follow-up interview. PostgreSQL and public hosted operation require separate verification. Test coverage is bounded and does not prove every race condition, accessibility requirement, or deployment environment.
+The candidate must review and understand all generated code before submitting it, and adapt this file to describe any further work. No claim is made that a human has independently reviewed every line or rehearsed the follow-up interview. Hosted browser checks exercised PostgreSQL separately from the local automated suite. All three logins, role-specific controls, admin dashboard/team inspection, load/unload, cross-session changes, shuttle data and stock persistence across a service restart were checked. Test coverage is bounded and does not prove every race condition, accessibility requirement, or deployment environment.
 
 Hosted browser review exposed a sidebar overflow issue at a short desktop height: the sign-out control could fall below the viewport. The sidebar now scrolls, its optional note is hidden on short screens, and the admin integration test verifies sign-out at 1280×720. All eight tests passed after the correction.
+
+
+During initial API provisioning, the first deployment rejected health checks with HTTP 400 before the Blueprint's hostname setting was applied. It was canceled; the replacement deployment became live. The exact frontend CORS origin was saved and the API restarted to apply it. Raw non-browser readiness attempts were challenged by the hosting edge; the browser readiness endpoint returned the expected JSON. These limits are disclosed rather than counted as passing HTTP-client checks. Hosted passwords were used only in the private verification session and were not committed or written to test logs.

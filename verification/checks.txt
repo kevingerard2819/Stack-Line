@@ -13,6 +13,6 @@ Desktop/mobile browser capture: 0 page errors, no horizontal overflow at 390px
 Render API/PostgreSQL blueprint: PASS against the official JSON Schema; explicit free plans
 
 Historical failed attempts are disclosed in README and AI_USAGE.
-Public hosting and PostgreSQL runtime: NOT VERIFIED / NOT DEPLOYED
+Public hosting and PostgreSQL runtime: verified separately through hosted browser checks; see hosted-checks.json
 
 Short-window admin sign-out at 1280x720: PASS in the final integration suite

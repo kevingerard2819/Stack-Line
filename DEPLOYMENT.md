@@ -1,6 +1,6 @@
 # Deployment and submission
 
-The public repository destinations are [Stack-Line (UI)](https://github.com/kevingerard2819/Stack-Line) and [Stack-Line-API (Django)](https://github.com/kevingerard2819/Stack-Line-API). Both repositories contain the published source. Hosted service provisioning is in progress. The local implementation and verification are complete; do not substitute localhost addresses for hosted submission fields.
+The public repository destinations are [Stack-Line (UI)](https://github.com/kevingerard2819/Stack-Line) and [Stack-Line-API (Django)](https://github.com/kevingerard2819/Stack-Line-API). Both repositories contain the published source. The services are deployed at [UI/login](https://stackline-kevingerard2819.onrender.com/) and [API](https://stackline-kevingerard2819-api.onrender.com/health/). Local automated tests and separate hosted browser checks passed.
 
 ## 1. Publish two repositories
 
@@ -20,7 +20,7 @@ Use the full 40-character SHA from **each** repository after final changes; do n
 
 ## 2. Deploy the Django API with durable PostgreSQL
 
-The API repository now includes a `render.yaml` blueprint and `DEPLOY_RENDER.md` guide for a Free Python service plus Free PostgreSQL. Import the blueprint after source upload and hosting authentication; it has not yet been deployed or provider-validated. Its three demo passwords are generated in the hosting environment rather than committed to source. The frontend is deployed separately using the real API URL, then the API's CORS origin is set to the real frontend origin.
+The API repository now includes a `render.yaml` blueprint and `DEPLOY_RENDER.md` guide for a Free Python service plus Free PostgreSQL. The Blueprint was accepted by Render and used to provision the hosted API and database. Its three demo passwords are generated in the hosting environment rather than committed to source. The frontend is deployed separately using the real API URL, then the API's CORS origin is set to the real frontend origin.
 
 The API includes a Dockerfile and Gunicorn Procfile. Use a provider supporting Python/Linux web services and a persistent PostgreSQL database. A current free option is Render's Free web service plus Free Postgres; verify the account remains eligible without adding a payment card. Do not choose paid instances or enable paid features for this assignment.
 
@@ -44,7 +44,7 @@ EVAL_TECHNICIAN_PASSWORD=<third-disposable-password>
 
 For a Python web service, build with `pip install -r requirements.txt`. An initial controlled start can run `python manage.py migrate --noinput && python manage.py seed_demo && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`. Once seeded, change the start command to migrations plus Gunicorn, omitting `seed_demo`, so restarts do not invalidate demo sessions. Free Render services do not offer a dashboard shell, so an initial setup command may be needed. Keep all passwords in private service environment settings, never shell arguments committed to source. Health check: `/health/`.
 
-On any host, verify PostgreSQL migrations, seeding and persistence across a service restart. These have not been verified by the current local SQLite test run.
+Hosted PostgreSQL migrations and seeding completed successfully. A pallet loaded through the hosted UI survived an API restart and fresh page load, and was then unloaded. This hosted browser check is separate from the local SQLite Playwright suite.
 
 ## 3. Deploy the UI
 
