@@ -1,0 +1,15 @@
+Verified December 1, 2026
+Node.js 24.22.3; Python 3.12; Django 5.2.19; SQLite
+
+npm run build: PASS (TypeScript and Vite production bundle)
+tsc --noEmit --noUnusedLocals --noUnusedParameters: PASS
+python manage.py check: PASS (0 issues)
+python manage.py makemigrations --check --dry-run: PASS (no changes)
+python manage.py migrate --noinput: PASS
+python manage.py seed_demo: PASS, including repeat setup preservation
+Explicit SQLITE_PATH precedence over DATABASE_URL: PASS
+npm test: 8 passed, 0 failed, 0 skipped; 53.7 seconds, no retries
+Desktop/mobile browser capture: 0 page errors, no horizontal overflow at 390px
+
+Historical failed attempts are disclosed in README and AI_USAGE.
+Public hosting and PostgreSQL runtime: NOT VERIFIED / NOT DEPLOYED
