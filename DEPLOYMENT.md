@@ -1,6 +1,6 @@
 # Deployment and submission
 
-The public repository destinations are [Stack-Line (UI)](https://github.com/kevingerard2819/Stack-Line) and [Stack-Line-API (Django)](https://github.com/kevingerard2819/Stack-Line-API). Source upload is pending GitHub write authentication; hosted services are also pending. The local implementation and verification are complete; do not substitute localhost addresses for hosted submission fields.
+The public repository destinations are [Stack-Line (UI)](https://github.com/kevingerard2819/Stack-Line) and [Stack-Line-API (Django)](https://github.com/kevingerard2819/Stack-Line-API). Both repositories contain the published source. Hosted service provisioning is in progress. The local implementation and verification are complete; do not substitute localhost addresses for hosted submission fields.
 
 ## 1. Publish two repositories
 
@@ -16,7 +16,7 @@ git push -u origin main
 git rev-parse HEAD
 ```
 
-Use the full 40-character SHA from **each** repository after final changes; do not submit abbreviated hashes. GitHub CLI authentication on the development machine was invalid, and the connected integration returned HTTP 403 for a write attempt. Local repositories are prepared, but no successful push is claimed.
+Use the full 40-character SHA from **each** repository after final changes; do not submit abbreviated hashes. The connected GitHub integration returned HTTP 403 for writes. After the account owner completed GitHub CLI authorization, both repositories were pushed successfully using the CLI credential helper.
 
 ## 2. Deploy the Django API with durable PostgreSQL
 

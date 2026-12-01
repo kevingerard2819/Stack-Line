@@ -4,7 +4,7 @@ A responsive warehouse application built with **React + TypeScript** and a **Dja
 
 ## Project status and links
 
-The UI and API are separate applications. This repository contains the React UI at its root. The Django API belongs in [Stack-Line-API](https://github.com/kevingerard2819/Stack-Line-API); see its [setup README](https://github.com/kevingerard2819/Stack-Line-API/blob/main/README.md) after source upload. Both repositories have been created; source upload is pending GitHub write authentication. See the [design decisions](DESIGN.md), [AI usage](AI_USAGE.md), and [deployment instructions](DEPLOYMENT.md).
+The UI and API are separate applications. This repository contains the React UI at its root. The Django API belongs in [Stack-Line-API](https://github.com/kevingerard2819/Stack-Line-API); see its [setup README](https://github.com/kevingerard2819/Stack-Line-API/blob/main/README.md) for backend setup. Both repositories are public and contain the source code. See the [design decisions](DESIGN.md), [AI usage](AI_USAGE.md), and [deployment instructions](DEPLOYMENT.md).
 
 | Destination | Status |
 | --- | --- |
@@ -14,7 +14,7 @@ The UI and API are separate applications. This repository contains the React UI 
 | Local UI / login | `http://127.0.0.1:5173/` |
 | Local API | `http://127.0.0.1:8000/` |
 
-Source must be pushed to both repositories, and exact submitted commit SHAs and hosted URLs must be finalised before submission. Do not submit this project as if hosted delivery were complete.
+Source is published in both repositories. Exact submitted commit SHAs and hosted URLs must be finalised before submission. Do not submit this project as if hosted delivery were complete.
 
 ## Runtimes
 
@@ -133,6 +133,6 @@ tests/warehouse.spec.ts     Chromium integration suite
 
 ## Limits and attribution
 
-Read [DESIGN.md](DESIGN.md) for assumptions and safeguards. Historical samples are illustrative and visibly labelled; no automated midnight snapshot scheduler is installed. GitHub source upload, HTTPS deployment, hosted credentials and the final submission form remain outstanding. This is an assessment implementation, not a production automation controller.
+Read [DESIGN.md](DESIGN.md) for assumptions and safeguards. Historical samples are illustrative and visibly labelled; no automated midnight snapshot scheduler is installed. HTTPS deployment, hosted credentials and the final submission form remain outstanding. This is an assessment implementation, not a production automation controller.
 
 React, Django, DRF, Vite, TypeScript, Playwright and Lucide are third-party libraries. Icons come from Lucide; typography uses Google Fonts DM Sans/Manrope with system fallbacks. AI involvement and verification are described in [AI_USAGE.md](AI_USAGE.md).
