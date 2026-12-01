@@ -20,6 +20,8 @@ Use the full 40-character SHA from **each** repository after final changes; do n
 
 ## 2. Deploy the Django API with durable PostgreSQL
 
+The API repository now includes a `render.yaml` blueprint and `DEPLOY_RENDER.md` guide for a Free Python service plus Free PostgreSQL. Import the blueprint after source upload and hosting authentication; it has not yet been deployed or provider-validated. Its three demo passwords are generated in the hosting environment rather than committed to source. The frontend is deployed separately using the real API URL, then the API's CORS origin is set to the real frontend origin.
+
 The API includes a Dockerfile and Gunicorn Procfile. Use a provider supporting Python/Linux web services and a persistent PostgreSQL database. A current free option is Render's Free web service plus Free Postgres; verify the account remains eligible without adding a payment card. Do not choose paid instances or enable paid features for this assignment.
 
 Render's [official free-tier documentation](https://render.com/docs/free) states that web services can use Free Postgres, that a free web service's filesystem is ephemeral, and that free databases expire after 30 days. Its [Docker hosting page](https://render.com/hosting/docker) describes no-card free hosting. Free web services sleep after inactivity. These provider limits must be disclosed; do not upgrade for uptime. A fresh database created near submission should cover the required 14 days, subject to provider availability.
