@@ -1,4 +1,4 @@
-export type Role = "admin" | "auditor" | "technician";
+type Role = "admin" | "auditor" | "technician";
 export type User = {
   id: number;
   username: string;
@@ -19,7 +19,6 @@ export type Movement = {
   id: number;
   action: "load" | "unload";
   number: string;
-  product: string;
   location: string;
   actor: string;
   created_at: string;
@@ -33,7 +32,7 @@ export type Warehouse = {
   movements: Movement[];
   shuttle: { identifier: string; status: string; battery: number } | null;
 };
-export type History = {
+type History = {
   day: string;
   occupied: number | null;
   free: number | null;
@@ -41,8 +40,6 @@ export type History = {
 };
 export type Analytics = {
   history: History[];
-  occupied: number;
-  free: number;
   total_movements: number;
   total_units: number;
 };

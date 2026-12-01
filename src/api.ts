@@ -1,5 +1,5 @@
 declare const __API_BASE_URL__: string;
-export const API_BASE = __API_BASE_URL__.replace(/\/$/, "");
+const API_BASE = __API_BASE_URL__.replace(/\/$/, "");
 export class ApiError extends Error {
   constructor(
     message: string,

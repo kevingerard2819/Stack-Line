@@ -92,7 +92,7 @@ npm test
 
 Tests run noninteractively with one Chromium worker and no retries. JSON output includes every test, not only failures; its default destination is `test-results/results.json`. Set `PLAYWRIGHT_JSON_OUTPUT_FILE` to override it. Browser traces are disabled to avoid recording passwords/tokens. Failure diagnostics can still include form contents; treat test outputs as private until reviewed/redacted.
 
-**Verified result on December 1, 2026: 8 passed, 0 failed, 0 skipped (54.1 seconds)** against the running local React/Django/SQLite application. The final recorded report is stored under `verification/`. TypeScript/Vite production build, strict unused-code checks, Django system checks and migration consistency checks also passed. Repeat seeding preserved all existing record counts; an explicit SQLite path was verified to override a PostgreSQL URL.
+**Verified result on December 1, 2026: 8 passed, 0 failed, 0 skipped (90.7 seconds)** against the running local React/Django/SQLite application. The final recorded report is stored under `verification/`. TypeScript/Vite production build, strict unused-code checks, Django system checks and migration consistency checks also passed. Repeat seeding preserved all existing record counts; an explicit SQLite path was verified to override a PostgreSQL URL.
 
 The suite covers:
 

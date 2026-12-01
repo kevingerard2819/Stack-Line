@@ -4,6 +4,8 @@ OpenAI Codex assisted with interpreting the brief, architecture, visual design, 
 
 The code was generated for this assessment, not copied from an existing assessment. Runtime dependencies include React, Vite, Django, DRF and Lucide icons; upstream package licenses apply. DM Sans and Manrope are loaded from Google Fonts with local font fallbacks. No purchased assets or paid APIs are required.
 
+At the candidate's request, Codex also reviewed both repositories for dead code and unnecessary scope. The cleanup removed the unused identity endpoint, unused response fields/exports, duplicate React user state, unused cookie-session middleware/settings, the unscheduled historical-snapshot command, and Docker/Procfile alternatives not used by the native Render deployment. All declared dependencies and CSS classes had current uses and were retained. TypeScript now checks unused locals and parameters during the normal build. Historical data and stock safeguards were retained.
+
 ## Verification actually performed
 
 - Installed dependencies in an isolated local Python environment and the UI directory.
@@ -28,3 +30,5 @@ Hosted browser review exposed a sidebar overflow issue at a short desktop height
 
 
 During initial API provisioning, the first deployment rejected health checks with HTTP 400 before the Blueprint's hostname setting was applied. It was canceled; the replacement deployment became live. The exact frontend CORS origin was saved and the API restarted to apply it. Raw non-browser readiness attempts were challenged by the hosting edge; the browser readiness endpoint returned the expected JSON. These limits are disclosed rather than counted as passing HTTP-client checks. Hosted passwords were used only in the private verification session and were not committed or written to test logs.
+
+The YAGNI cleanup passed the production build, Django checks and all eight local integration tests (90.7 seconds, no retries). An earlier run timed out in the admin test during an interrupted execution; the complete rerun passed without changing assertions.

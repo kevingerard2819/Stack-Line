@@ -20,7 +20,7 @@ import {
   Radio,
 } from "lucide-react";
 import { request, ApiError } from "./api";
-import type { Warehouse, User, Page, Location } from "./types";
+import type { Warehouse, Page, Location } from "./types";
 import { Badge } from "./components/ui";
 import { WarehousePage } from "./pages/Warehouse";
 
@@ -66,8 +66,8 @@ export default function App() {
   const [token, setToken] = useState<string | null>(() =>
     sessionStorage.getItem("stackline-token"),
   );
-  const [user, setUser] = useState<User | null>(null);
   const [data, setData] = useState<Warehouse | null>(null);
+  const user = data?.user;
   const [page, setPage] = useState<Page>("warehouse");
   const [selected, setSelected] = useState<string | null>(null);
   const [modal, setModal] = useState<"load" | "unload" | null>(null);
@@ -79,7 +79,6 @@ export default function App() {
   const logoutLocal = useCallback(() => {
     sessionStorage.removeItem("stackline-token");
     setToken(null);
-    setUser(null);
     setData(null);
     setPage("warehouse");
     setModal(null);
@@ -90,7 +89,6 @@ export default function App() {
     try {
       const result = await request<Warehouse>("/warehouse/", token);
       setData(result);
-      setUser(result.user);
       setError("");
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
@@ -150,9 +148,8 @@ export default function App() {
     return (
       <>
         <Login
-          onLogin={(key, who) => {
+          onLogin={(key) => {
             sessionStorage.setItem("stackline-token", key);
-            setUser(who);
             setToken(key);
             setError("");
           }}

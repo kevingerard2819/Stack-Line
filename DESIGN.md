@@ -20,6 +20,8 @@ Admins create auditor/technician accounts, assign either role, set/reset passwor
 
 Django hashes passwords. DRF tokens expire after 12 hours and are kept in sessionStorage, scoped to the browser tab. Password reset, role change, deactivation, reseeding and logout revoke the shared user token. A user has one token, so logout revokes other sessions for that account. That is an intentional simple demo trade-off. Authentication checks account activity on each request. Tokens are bearer secrets and HTTPS is required in production. An XSS vulnerability could access sessionStorage; a hardened production design could use HttpOnly session cookies and CSRF protection.
 
+The API implements token authentication only, so Django's unused cookie-session authentication stack is omitted. Login returns a token; the polled warehouse response is the frontend's single source of current user and role information. A separate identity endpoint and duplicate client-side user state are unnecessary.
+
 Login throttling is in-memory (20 anonymous requests/minute per IP). It is useful locally but not a distributed abuse-control solution. There is no self-service reset/email integration.
 
 ## Validation and concurrent operations
@@ -36,7 +38,7 @@ Login throttling is in-memory (20 anonymous requests/minute per IP). It is usefu
 
 The chart covers today and the preceding six UTC dates. Past seeded values `[8, 11, 10, 15, 12, 14]` represent synthetic closing occupancy; free capacity is `24 − occupied`. These are illustrative daily counts, not reconstructed from seeded load events. Initial current stock contains 14 pallets, but the sample history is independent of subsequent live operations. Sources are visible in the chart/table.
 
-Today's value always comes from current storage occupancy. The optional `snapshot_occupancy` command records the current UTC day's actual count and marks its source `snapshot`. Run near UTC day-end to approximate closing stock; it is not scheduled automatically. Missing past days appear as missing, never zero. Rerunning seeding fills absent history dates with explicitly marked samples without overwriting existing snapshots or stock.
+Today's value always comes from current storage occupancy. Past records keep their stored source labels; the application supplies reproducible synthetic history rather than an unused snapshot-collection command or scheduler. Missing past days appear as missing, never zero. Rerunning seeding fills absent history dates with explicitly marked samples without overwriting existing history or stock.
 
 ## Interface decisions
 

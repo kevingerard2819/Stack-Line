@@ -22,7 +22,7 @@ Use the full 40-character SHA from **each** repository after final changes; do n
 
 The API repository now includes a `render.yaml` blueprint and `DEPLOY_RENDER.md` guide for a Free Python service plus Free PostgreSQL. The Blueprint was accepted by Render and used to provision the hosted API and database. Its three demo passwords are generated in the hosting environment rather than committed to source. The frontend is deployed separately using the real API URL, then the API's CORS origin is set to the real frontend origin.
 
-The API includes a Dockerfile and Gunicorn Procfile. Use a provider supporting Python/Linux web services and a persistent PostgreSQL database. A current free option is Render's Free web service plus Free Postgres; verify the account remains eligible without adding a payment card. Do not choose paid instances or enable paid features for this assignment.
+The project uses Render's native Python service with Gunicorn and persistent PostgreSQL. `render.yaml` is its single deployment configuration; unused Docker and Procfile alternatives are omitted. Do not choose paid instances or enable paid features for this assignment.
 
 Render's [official free-tier documentation](https://render.com/docs/free) states that web services can use Free Postgres, that a free web service's filesystem is ephemeral, and that free databases expire after 30 days. Its [Docker hosting page](https://render.com/hosting/docker) describes no-card free hosting. Free web services sleep after inactivity. These provider limits must be disclosed; do not upgrade for uptime. A fresh database created near submission should cover the required 14 days, subject to provider availability.
 
@@ -42,15 +42,13 @@ EVAL_TECHNICIAN_USERNAME=demo_technician
 EVAL_TECHNICIAN_PASSWORD=<third-disposable-password>
 ```
 
-For a Python web service, build with `pip install -r requirements.txt`. An initial controlled start can run `python manage.py migrate --noinput && python manage.py seed_demo && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`. Once seeded, change the start command to migrations plus Gunicorn, omitting `seed_demo`, so restarts do not invalidate demo sessions. Free Render services do not offer a dashboard shell, so an initial setup command may be needed. Keep all passwords in private service environment settings, never shell arguments committed to source. Health check: `/health/`.
+The blueprint's build command installs requirements, runs migrations and seeds demo data. Its start command runs Gunicorn, so an ordinary restart does not invalidate sessions. A rebuild reseeds demo credentials while preserving stock. Keep passwords in private service environment settings, never source. Health check: `/health/`.
 
 Hosted PostgreSQL migrations and seeding completed successfully. A pallet loaded through the hosted UI survived an API restart and fresh page load, and was then unloaded. This hosted browser check is separate from the local SQLite Playwright suite.
 
 ## 3. Deploy the UI
 
 Deploy `ui/` as a static Vite site. Build command: `npm install && npm run build`; publish directory: `dist`. Set `API_BASE_URL=https://<actual-api-hostname>` during the build. The default `/` is the browser login URL. Both services must use HTTPS and the frontend API origin and backend CORS origin must match their real deployed values.
-
-Sites can host the static UI once the external Django API exists. Its Worker server runtime cannot run this required Django backend. Do not replace Django with a Worker implementation merely to obtain a single-host deployment.
 
 ## 4. Verify and submit
 

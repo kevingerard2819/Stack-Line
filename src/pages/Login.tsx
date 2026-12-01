@@ -9,11 +9,10 @@ import {
   CircleHelp,
 } from "lucide-react";
 import { request } from "../api";
-import type { User } from "../types";
 export function Login({
   onLogin,
 }: {
-  onLogin: (token: string, user: User) => void;
+  onLogin: (token: string) => void;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -23,12 +22,12 @@ export function Login({
     setError("");
     const values = new FormData(e.currentTarget);
     try {
-      const result = await request<{ token: string; user: User }>(
+      const result = await request<{ token: string }>(
         "/auth/login/",
         null,
         { method: "POST", body: JSON.stringify(Object.fromEntries(values)) },
       );
-      onLogin(result.token, result.user);
+      onLogin(result.token);
     } catch (e) {
       setError((e as Error).message);
     } finally {
