@@ -23,3 +23,5 @@ The first test attempt failed before exercising the application because Chromium
 ## Ownership and remaining uncertainty
 
 The candidate must review and understand all generated code before submitting it, and adapt this file to describe any further work. No claim is made that a human has independently reviewed every line or rehearsed the follow-up interview. PostgreSQL and public hosted operation require separate verification. Test coverage is bounded and does not prove every race condition, accessibility requirement, or deployment environment.
+
+Hosted browser review exposed a sidebar overflow issue at a short desktop height: the sign-out control could fall below the viewport. The sidebar now scrolls, its optional note is hidden on short screens, and the admin integration test verifies sign-out at 1280×720. All eight tests passed after the correction.

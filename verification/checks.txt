@@ -8,9 +8,11 @@ python manage.py makemigrations --check --dry-run: PASS (no changes)
 python manage.py migrate --noinput: PASS
 python manage.py seed_demo: PASS, including repeat setup preservation
 Explicit SQLITE_PATH precedence over DATABASE_URL: PASS
-npm test: 8 passed, 0 failed, 0 skipped; 53.7 seconds, no retries
+npm test: 8 passed, 0 failed, 0 skipped; 54.1 seconds, no retries
 Desktop/mobile browser capture: 0 page errors, no horizontal overflow at 390px
 Render API/PostgreSQL blueprint: PASS against the official JSON Schema; explicit free plans
 
 Historical failed attempts are disclosed in README and AI_USAGE.
 Public hosting and PostgreSQL runtime: NOT VERIFIED / NOT DEPLOYED
+
+Short-window admin sign-out at 1280x720: PASS in the final integration suite

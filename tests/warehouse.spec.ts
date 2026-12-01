@@ -395,6 +395,11 @@ test("admin creates a user and can reset password and revoke access", async ({
         data: { is_active: false },
       });
   }
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Welcome back", exact: true }),
+  ).toBeVisible();
 });
 
 test("mobile floor fits the viewport and navigation remains usable", async ({

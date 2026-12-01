@@ -102,6 +102,8 @@ p {
   min-height: 100vh;
 }
 .sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: 246px;
   position: fixed;
   inset: 0 auto 0 0;
@@ -2075,6 +2077,14 @@ select {
 }
 
 /* Task controls use readable text; compact metadata stays at 12px or above. */
+@media (max-height: 820px) {
+  .sidebar-note {
+    display: none;
+  }
+  .sidebar-bottom {
+    padding-top: 20px;
+  }
+}
 label,
 input,
 select,
