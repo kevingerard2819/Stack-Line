@@ -12,6 +12,7 @@ The code was generated for this assessment, not copied from an existing assessme
 - Started both real local applications and ran candidate-authored Chromium Playwright tests against them. Final counts and recorded JSON results are listed in README and `verification/`.
 - Tested real role restrictions through direct API calls as well as UI behavior. Tests read disposable credentials from environment variables.
 - Checked cross-session refresh, inventory safeguards, account reset/deactivation and a mobile viewport.
+- Prepared a free-tier Render API/PostgreSQL blueprint and validated it against Render's official JSON Schema. This does not establish that resources were created or that hosted PostgreSQL was exercised.
 
 ## Corrections and environment issues
 

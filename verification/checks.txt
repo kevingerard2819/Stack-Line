@@ -10,6 +10,7 @@ python manage.py seed_demo: PASS, including repeat setup preservation
 Explicit SQLITE_PATH precedence over DATABASE_URL: PASS
 npm test: 8 passed, 0 failed, 0 skipped; 53.7 seconds, no retries
 Desktop/mobile browser capture: 0 page errors, no horizontal overflow at 390px
+Render API/PostgreSQL blueprint: PASS against the official JSON Schema; explicit free plans
 
 Historical failed attempts are disclosed in README and AI_USAGE.
 Public hosting and PostgreSQL runtime: NOT VERIFIED / NOT DEPLOYED
